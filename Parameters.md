@@ -5,6 +5,9 @@
 * __Challenge__ - Default = Random: 16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. This will only be used for non-relay captures.  
 * __LLMNR__ - Default = Enabled: (Y/N) Enable/Disable LLMNR spoofer.  
 * __LLMNRTTL__ - Default = 30 Seconds: LLMNR TTL in seconds for the response packet.  
+* __mDNS__ - Default = Disabled: (Y/N) Enable/Disable mDNS QU spoofing.  
+* __mDNSTTL__ - Default = 120 Seconds: mDNS TTL in seconds for the response packet.  
+* __mDNSTypes__ - Default = QU: (QU,QM) Comma separated list of mDNS types to spoof. Note that QM will send the response to 224.0.0.251.
 * __NBNS__ - Default = Disabled: (Y/N) Enable/Disable NBNS spoofer.  
 * __NBNSTTL__ - Default = 165 Seconds: NBNS TTL in seconds for the response packet.  
 * __NBNSTypes__ - Default = 00,20: Comma separated list of NBNS types to spoof. Types include 00 = Workstation Service, 03 = Messenger Service, 20 = Server Service, 1B = Domain Name  
