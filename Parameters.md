@@ -4,7 +4,6 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 ### Spoofing Related
 
-* __Challenge__ - Default = Random: 16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. This will only be used for non-relay captures.  
 * __LLMNR__ - Default = Enabled: (Y/N) Enable/Disable LLMNR spoofer.  
 * __LLMNRTTL__ - Default = 30 Seconds: LLMNR TTL in seconds for the response packet.  
 * __mDNS__ - Default = Disabled: (Y/N) Enable/Disable mDNS QU spoofing.  
@@ -27,6 +26,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 * __SpooferRepeat__ - Default = Enabled: (Y/N) Enable/Disable repeated LLMNR/NBNS spoofs to a victim system after one user challenge/response has been captured.  
 
 ### HTTP/HTTPS/Proxy Related
+
+* __Challenge__ - Default = Random: 16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. This will only be used for non-relay captures.  
 * __HTTP__ - Default = Enabled: (Y/N) Enable/Disable HTTP challenge/response capture.  
 * __HTTPAuth__ - Default = NTLM: (Anonymous/Basic/NTLM/NTLMNoESS) HTTP/HTTPS server authentication type. This setting does not apply to wpad.dat requests. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.  
 * __HTTPBasicRealm__ - Realm name for Basic authentication. This parameter applies to both HTTPAuth and WPADAuth.  
@@ -55,6 +56,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 * __WPADResponse__ - wpad.dat file contents to serve as the wpad.dat response. This parameter will not be used if WPADIP and WPADPort are set. Use PowerShell character escapes where necessary.   
 
 ### Output Related
+
 * __ConsoleOutput__ - Default = Disabled: (Low/Medium/Y/N) Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.  
 * __ConsoleStatus__ - Default = Disabled: (Integer) Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.  
 * __ConsoleUnique__ - Default = Enabled: (Y/N) Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.    
@@ -74,3 +76,48 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 * __RunCount__ - Default = Unlimited: (Integer) Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.  
 * __RunTime__ - Default = Unlimited: (Integer) Run time duration in minutes.   
 * __Tool__ - Default = 0: (0/1/2) Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire
+
+# **Inveigh-Relay Parameters**
+
+### Relay Related
+
+* __Command__ - Command to execute on SMB relay target. Use PowerShell character escapes where necessary. 
+* __RelayAutoDisable__ - Default = Enable: (Y/N) Automaticaly disable SMB relay after a successful command execution on target.  
+* __RelayAutoExit__ - Default = Default = Enable: (Y/N) Enable/Disable automaticaly exiting after a relay is disabled due to success or error.  
+* __SMB1__ - (Switch) Force SMB1. The default behavior is to perform SMB version negotiation and use SMB2 if supported by the target.   
+* __Service__ - Default = 20 Character Random: Name of the service to create and delete on the target.   
+* __Target__ - IP address of system to target for SMB relay.  
+* __Usernames__ - Default = All Usernames: Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.  
+
+### HTTP/HTTPS/Proxy Related
+ 
+* __Challenge__ - Default = Random: 16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. Note that during SMB relay attempts, the challenge will be pulled from the SMB relay target. 
+* __HTTP__ - Default = Enabled: (Y/N) Enable/Disable HTTP challenge/response capture.  
+* __HTTPIP__ - Default = Any: IP address for the HTTP/HTTPS listener.  
+* __HTTPPort__ - Default = 80: TCP port for the HTTP listener.  
+* __HTTPS__ - Default = Disabled: (Y/N) Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.  
+* __HTTPSCertIssuer__ - Default = Inveigh: The issuer field for the cert that will be installed for HTTPS.  
+* __HTTPSCertSubject__ - Default = localhost: The subject field for the cert that will be installed for HTTPS.   
+* __HTTPSForceCertDelete__ - Default = Disabled: (Y/N) Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.      
+* __Proxy__ - Default = Disabled: (Y/N) Default = Disabled: (Y/N) Enable/Disable proxy server authentication captures.  
+* __ProxyIgnore__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.  
+* __ProxyIP__ - Default = Any: IP address for the proxy listener.   
+* __ProxyPort__ - Default = 8492: TCP port for the proxy listener.  
+* __WPADAuth__ - Default = NTLM: (Anonymous/NTLM) HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts.       
+
+### Output Related
+
+* __ConsoleOutput__ - Default = Disabled: (Low,Medium,Y,N) Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.   
+* __ConsoleStatus__ - Default = Disabled: (Integer) Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.  
+* __ConsoleUnique__ - Default = Enabled: (Y/N) Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.   
+* __FileOutput__ - Default = Disabled: (Y/N) Enable/Disable real time file output.  
+* __OutputDir__ - Default = Working Directory: Valid path to an output directory for log and capture files. FileOutput must also be enabled.  
+* __OutputStreamOnly__ - Default = Disabled: Enable/Disable forcing all output to the standard output stream. This can be helpful if running Inveigh Relay through a shell that does not return other output streams. Note that you will not see the various yellow warning messages if enabled.  
+* __ShowHelp__ - Default = Enabled: (Y/N) Enable/Disable the help messages at startup.  
+* __StatusOutput__ - Default = Enabled: (Y/N) Enable/Disable startup and shutdown messages.  
+
+## Miscellaneous  
+
+* __MachineAccounts__ - Default = Disabled: (Y/N) Enable/Disable showing NTLM challenge/response captures from machine accounts. 
+* __RunTime__ - Default = Unlimited: (Integer) Run time duration in minutes.  
+* __Tool__ - Default = 0: (0,1,2) Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire
