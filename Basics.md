@@ -37,7 +37,7 @@ Both the Inveigh.ps1 and Inveigh-Relay.ps1 files contain identical support funct
 
 # **Examples**  
 
-* Enable real time console output at startup  
+* Enable real time console output  
 `Invoke-Inveigh -ConsoleOutput Y` 
 
 * Enable inspection only and real time console output  
@@ -48,3 +48,9 @@ Both the Inveigh.ps1 and Inveigh-Relay.ps1 files contain identical support funct
 
 * Enable the NBNS and mDNS spoofers  
 `Invoke-Inveigh -NBNS Y -mDNS Y` 
+
+* Enable HTTPS with customized certificate settings    
+`Invoke-Inveigh -HTTPS Y -HTTPSCertIssuer PowerShell -HTTPSCertSubject www` 
+
+* Enable proxy authentication captures      
+`Invoke-Inveigh -Proxy Y` 
