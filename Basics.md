@@ -54,3 +54,12 @@ Both the Inveigh.ps1 and Inveigh-Relay.ps1 files contain identical support funct
 
 * Enable proxy authentication captures      
 `Invoke-Inveigh -Proxy Y` 
+
+* Stop running Inveigh modules      
+`Stop-Inveigh` 
+
+* Get all queued console output      
+`Get-Inveigh` 
+
+* Get all captured NTLMv2 challenge/response hashes      
+`Get-Inveigh -NTLMv2` 
