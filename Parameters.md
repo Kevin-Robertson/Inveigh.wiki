@@ -1,6 +1,6 @@
-# **Inveigh Parameters**
-
 To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll admit it’s an obnoxious amount at this point) for tweaking how Inveigh and Inveigh-Relay will run. This section contains a list of all current parameters with brief descriptions.  
+
+# **Inveigh Parameters**
 
 ### Spoofing Related
 
