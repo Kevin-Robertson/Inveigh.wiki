@@ -14,6 +14,10 @@
 # **System Requirements**
 * Tested minimums are PowerShell 2.0 and .NET 3.5  
 
+# **Tips**
+* If a local firewall is enabled, ensure that the targets are able to communicate with the Inveigh host on the relevant ports.
+* If you copy/paste challenge/response captures from the console window for password cracking, ensure that carriage returns are removed.
+
 # **Defaults**  
 
 ### Inveigh - elevated privilege mode enabled  
