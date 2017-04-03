@@ -6,7 +6,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 * __LLMNR__ - Default = Enabled: (Y/N) Enable/Disable LLMNR spoofer.  
 * __LLMNRTTL__ - Default = 30 Seconds: LLMNR TTL in seconds for the response packet.  
-* __mDNS__ - Default = Disabled: (Y/N) Enable/Disable mDNS QU spoofing.  
+* __mDNS__ - Default = Disabled: (Y/N) Enable/Disable mDNS spoofing.  
 * __mDNSTTL__ - Default = 120 Seconds: mDNS TTL in seconds for the response packet.  
 * __mDNSTypes__ - Default = QU: (QU,QM) Comma separated list of mDNS types to spoof. Note that QM will send the response to 224.0.0.251.
 * __NBNS__ - Default = Disabled: (Y/N) Enable/Disable NBNS spoofer.  
