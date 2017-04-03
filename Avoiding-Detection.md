@@ -26,7 +26,7 @@ Using either previous knowledge or data gathered from inspection mode, start Inv
 * Example    
 `Invoke-Inveigh -ConsoleOutput Y -SpooferHostReply wpad -SpooferIPsReply 192.168.1.100`  
 
-<h4 align ="center">Inveigh running with SpooferHostsReply and SpooferIPsRelay parameters set</h4>
+<h4 align ="center">Inveigh running with SpooferHostsReply and SpooferIPsReply parameters set</h4>
 <p align="center">
 <img src="https://github.com/Kevin-Robertson/Inveigh/wiki/images/Filter.png">
 </p>
