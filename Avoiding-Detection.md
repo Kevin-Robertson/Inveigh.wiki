@@ -62,3 +62,17 @@ Inveigh has a learning mode for LLMNR/NBNS spoofing. With learning mode enabled,
 <p align="center">
 <img src="https://github.com/Kevin-Robertson/Inveigh/wiki/images/Learning.png">
 </p>
+
+# **Avoid Triggering Visible Indicators in Web Browsers**
+
+Some features and combinations can trigger visible indicators like popup login boxes or connectivity problems in either specific (usually Firefox) or all web browsers. Inveigh has the ability to set authentication methods for standard HTTP/HTTPS requests, wpad.dat requests, and proxy authentication. Inveigh also has the ability to filter out browsers by user agent for wpad.dat requests and proxy authentication. 
+
+* Example    
+`Invoke-Inveigh -ConsoleOutput Y -WPADAuth anonymous`
+
+* Relevant Parameters    
+`HTTPAuth`  
+`ProxyAuth`  
+`ProxyIgnore`  
+`WPADAuth`  
+`WPADAuthIgnore`  
