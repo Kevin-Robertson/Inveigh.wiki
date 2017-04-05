@@ -1,6 +1,6 @@
 [[Home]]  
 [[Basics]]  
 [[Parameters]]  
-Advanced  
+**Advanced**  
 [[Avoiding Detection]]  
 [[Browser Attacks]]  
