@@ -1,0 +1,1 @@
+todo - add details for how to remove unneeded sections from Inveigh and Inveigh-Relay if the module sizes need to be reduced
