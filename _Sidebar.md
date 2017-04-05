@@ -2,6 +2,6 @@
 [[Basics]]  
 [[Parameters]]  
 **Advanced**  
-[[Avoiding Detection]]  
-[[Browser Attacks]]  
-[[Module Modifications]]  
+* [[Avoiding Detection]]  
+* [[Browser Attacks]]  
+* [[Module Modifications]]  
