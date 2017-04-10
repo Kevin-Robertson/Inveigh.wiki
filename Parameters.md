@@ -37,6 +37,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 * __HTTPDir__ - Full directory path to enable hosting of basic content through the HTTP/HTTPS listener.   
 * __HTTPIP__ - Default = Any: IP address for the HTTP listener.  
 * __HTTPPort__ - Default = 80: TCP port for the HTTP listener.  
+* __HTTPResetDelay__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing authentication through a popup box with some browsers (Firefox).
+* __HTTPResetDelayTimeout__ - Default = 30 Seconds: HTTPResetDelay timeout in seconds.
 * __HTTPResponse__ - String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.  
 * __HTTPS__ - Default = Disabled: (Y/N) Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.  
 * __HTTPSCertIssuer__ - Default = Inveigh: The issuer field for the cert that will be installed for HTTPS.  
@@ -100,6 +102,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 * __HTTP__ - Default = Enabled: (Y/N) Enable/Disable HTTP challenge/response capture.  
 * __HTTPIP__ - Default = Any: IP address for the HTTP/HTTPS listener.  
 * __HTTPPort__ - Default = 80: TCP port for the HTTP listener.  
+* __HTTPResetDelay__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing/relaying authentication through a popup box with some browsers (Firefox).
+* __HTTPResetDelayTimeout__ - Default = 30 Seconds: HTTPResetDelay timeout in seconds.
 * __HTTPS__ - Default = Disabled: (Y/N) Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.  
 * __HTTPSCertIssuer__ - Default = Inveigh: The issuer field for the cert that will be installed for HTTPS.  
 * __HTTPSCertSubject__ - Default = localhost: The subject field for the cert that will be installed for HTTPS.   
