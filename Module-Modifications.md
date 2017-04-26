@@ -14,7 +14,7 @@ Unneeded code can be removed from the module to reduce the function sizes.
 # **Inveigh-Relay.ps1**
 
 * __Comments__ – Everything in the initial comment block can be removed.
-* __SMB1 Packet Functions__ – If SMB1 is not needed, all packet functions from Get-PacketSMBHeader to Get-PacketSMBLogoffAndXRequest can be removed.
+* __SMB1 Packet Functions__ – If SMB1 is not needed, all packet functions from Get-PacketSMBSessionSetupAndXRequest to Get-PacketSMBLogoffAndXRequest can be removed.
 * __SMB1 Code__ – If SMB1 is not needed, all code within the `if($SMB_version -eq 'SMB1')` if statement can be removed.
 * __SMB2 Packet Functions__ – If SMB2 is not needed, all packet functions from Get-PacketSMB2Header to Get-PacketSMB2SessionLogoffRequest can be removed.
 * __SMB2 Code__ – If SMB2 is not needed, all code within the `if($SMB_version -eq 'SMB1')` else statement can be removed.
