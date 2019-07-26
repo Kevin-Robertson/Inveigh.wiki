@@ -13,15 +13,15 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__mDNSTypes__|QU|QU,QM|Comma separated list of mDNS types to spoof. Note that QM will send the response to 224.0.0.251.|
 |__NBNS__|Disabled|Y/N|Enable/Disable NBNS spoofer.|
 |__NBNSTTL__|165 Seconds|Seconds|NBNS TTL in seconds for the response packet.|
-|__NBNSTypes__|00,20||Comma separated list of NBNS types to spoof. Types include 00 = Workstation Service, 03 = Messenger Service, 20 = Server Service, 1B = Domain Name|
+|__NBNSTypes__|00,20|00,03,20,1B|Comma separated list of NBNS types to spoof. Types include 00 = Workstation Service, 03 = Messenger Service, 20 = Server Service, 1B = Domain Name|
 |__NBNSBruteForce__|Disabled|Y/N|Enable/Disable NBNS brute force spoofer.|
 |__NBNSBruteForceHost__|WPAD||Hostname for NBNS brute force spoofer.|
 |__NBNSBruteForcePause__|Disabled|Seconds|Time in seconds the NBNS brute force spoofer will stop spoofing after an incoming HTTP request is received.|
-|__SpooferHostsIgnore__|||Comma separated list of requested hostnames to ignore when spoofing.|
-|__SpooferHostsReply__|All||Comma separated list of requested hostnames to respond to when spoofing with LLMNR and NBNS. Listed hostnames will override the whitelist created through SpooferLearning.|
+|__SpooferHostsIgnore__||Hostnames|Comma separated list of requested hostnames to ignore when spoofing.|
+|__SpooferHostsReply__||Hostnames|Comma separated list of requested hostnames to respond to when spoofing with LLMNR and NBNS. Listed hostnames will override the whitelist created through SpooferLearning.|
 |__SpooferIP__|Local IP||Response IP address for spoofing. This parameter is only necessary when redirecting victims to a system other than the Inveigh host.|
-|__SpooferIPsIgnore__|||Comma separated list of source IP addresses to ignore when spoofing.|
-|__SpooferIPsReply__|All||Comma separated list of source IP addresses to respond to when spoofing.|
+|__SpooferIPsIgnore__||IP Addresses|Comma separated list of source IP addresses to ignore when spoofing.|
+|__SpooferIPsReply__||IP Addresses|Comma separated list of source IP addresses to respond to when spoofing.|
 |__SpooferLearning__|Disabled|Y/N|Enable/Disable LLMNR/NBNS valid host learning. If enabled, Inveigh will send out LLMNR/NBNS requests for any received LLMNR/NBNS requests. If a response is received, Inveigh will add the hostname to a spoofing blacklist. The valid system must respond to the protocol type that matches the protocol of the original request in order to be blacklisted.|
 |__SpooferLearningDelay__||Minutes|Time in minutes that Inveigh will delay spoofing while valid hosts are being blacklisted through SpooferLearning.|
 |__SpooferLearningInterval__|30 Minutes|Minutes|Time in minutes that Inveigh will wait before sending out an LLMNR/NBNS request for a hostname that has already been checked through SpooferLearning.|
