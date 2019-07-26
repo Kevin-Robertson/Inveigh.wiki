@@ -20,8 +20,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__SpooferHostsIgnore__||Hostnames|Comma separated list of requested hostnames to ignore when spoofing.|
 |__SpooferHostsReply__||Hostnames|Comma separated list of requested hostnames to respond to when spoofing with LLMNR and NBNS. Listed hostnames will override the whitelist created through SpooferLearning.|
 |__SpooferIP__|Local IP||Response IP address for spoofing. This parameter is only necessary when redirecting victims to a system other than the Inveigh host.|
-|__SpooferIPsIgnore__||IP Addresses|Comma separated list of source IP addresses to ignore when spoofing.|
-|__SpooferIPsReply__||IP Addresses|Comma separated list of source IP addresses to respond to when spoofing.|
+|__SpooferIPsIgnore__||IPs|Comma separated list of source IP addresses to ignore when spoofing.|
+|__SpooferIPsReply__||IPs|Comma separated list of source IP addresses to respond to when spoofing.|
 |__SpooferLearning__|Disabled|Y/N|Enable/Disable LLMNR/NBNS valid host learning. If enabled, Inveigh will send out LLMNR/NBNS requests for any received LLMNR/NBNS requests. If a response is received, Inveigh will add the hostname to a spoofing blacklist. The valid system must respond to the protocol type that matches the protocol of the original request in order to be blacklisted.|
 |__SpooferLearningDelay__||Minutes|Time in minutes that Inveigh will delay spoofing while valid hosts are being blacklisted through SpooferLearning.|
 |__SpooferLearningInterval__|30 Minutes|Minutes|Time in minutes that Inveigh will wait before sending out an LLMNR/NBNS request for a hostname that has already been checked through SpooferLearning.|
@@ -29,36 +29,38 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 ### HTTP/HTTPS/Proxy Related
 
-* __Challenge__ - Default = Random: 16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. This will only be used for non-relay captures.  
-* __HTTP__ - Default = Enabled: (Y/N) Enable/Disable HTTP challenge/response capture.  
-* __HTTPAuth__ - Default = NTLM: (Anonymous/Basic/NTLM/NTLMNoESS) HTTP/HTTPS server authentication type. This setting does not apply to wpad.dat requests. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.  
-* __HTTPBasicRealm__ - Realm name for Basic authentication. This parameter applies to both HTTPAuth and WPADAuth.  
-* __HTTPContentType__ - Default = text/html: Content type for HTTP/HTTPS responses. Does not apply to EXEs and wpad.dat. Set to "application/hta" for HTA files or when using HTA code with HTTPResponse. 
-* __HTTPDefaultEXE__ - EXE filename within the HTTPDir to serve as the default HTTP/HTTPS response for EXE requests.  
-* __HTTPDefaultFile__ - Filename within the HTTPDir to serve as the default HTTP/HTTPS response file. This file will not be used for wpad.dat requests.  
-* __HTTPDir__ - Full directory path to enable hosting of basic content through the HTTP/HTTPS listener.   
-* __HTTPIP__ - Default = Any: IP address for the HTTP listener.  
-* __HTTPPort__ - Default = 80: TCP port for the HTTP listener.  
-* __HTTPResetDelay__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing authentication through a popup box with some browsers (Firefox).
-* __HTTPResetDelayTimeout__ - Default = 30 Seconds: HTTPResetDelay timeout in seconds.
-* __HTTPResponse__ - String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.  
-* __HTTPS__ - Default = Disabled: (Y/N) Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.  
-* __HTTPSCertIssuer__ - Default = Inveigh: The issuer field for the cert that will be installed for HTTPS.  
-* __HTTPSCertSubject__ - Default = localhost: The subject field for the cert that will be installed for HTTPS.   
-* __HTTPSForceCertDelete__ - Default = Disabled: (Y/N) Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.  
-* __HTTPSPort__ - Default = 443: TCP port for the HTTPS listener.   
-* __Proxy__ - Default = Disabled: (Y/N) Default = Disabled: (Y/N) Enable/Disable proxy server authentication captures.   
-* __ProxyAuth__ - Default = NTLM: (Basic/NTLM/NTLMNoESS) Proxy server authentication type.  
-* __ProxyIgnore__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.
-* __ProxyIP__ - Default = Any: IP address for the proxy listener.   
-* __ProxyPort__ - Default = 8492: TCP port for the proxy listener.  
-* __WPADAuth__ - Default = NTLM: (Anonymous/Basic/NTLM/NTLMNoESS) HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.  
-* __WPADAuthIgnore__ - Default = Disabled: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.
-* __WPADDirectFile__ - Default = Enabled: (Y/N) Enable/Disable serving a proxyless, all direct, wpad.dat file for wpad.dat requests. Enabling this setting can reduce the amount of redundant wpad.dat requests. This parameter is ignored when using WPADIP, WPADPort, or WPADResponse.  
-* __WPADDirectHosts__ - Comma separated list of hosts to list as direct in the wpad.dat file. Listed hosts will not be routed through the defined proxy.  
-* __WPADIP__ - Proxy server IP to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADPort.  
-* __WPADPort__ - Proxy server port to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADIP.  
-* __WPADResponse__ - wpad.dat file contents to serve as the wpad.dat response. This parameter will not be used if WPADIP and WPADPort are set. Use PowerShell character escapes where necessary.   
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__Challenge__|||16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. This will only be used for non-relay captures.|
+|__HTTP__|Enabled|Y/N|Enable/Disable HTTP challenge/response capture.|
+|__HTTPAuth__|NTLM|Anonymous, Basic, NTLM, NTLMNoESS|HTTP/HTTPS server authentication type. This setting does not apply to wpad.dat requests. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.|
+|__HTTPBasicRealm__|||Realm name for Basic authentication. This parameter applies to both HTTPAuth and WPADAuth.  
+|__HTTPContentType__|||text/html|Content type for HTTP/HTTPS responses. Does not apply to EXEs and wpad.dat. Set to "application/hta" for HTA files or when using HTA code with HTTPResponse.|
+|__HTTPDefaultEXE__|||EXE filename within the HTTPDir to serve as the default HTTP/HTTPS response for EXE requests.|
+|__HTTPDefaultFile__|||Filename within the HTTPDir to serve as the default HTTP/HTTPS response file. This file will not be used for wpad.dat requests.|
+|__HTTPDir__|||Full directory path to enable hosting of basic content through the HTTP/HTTPS listener.|
+|__HTTPIP__|0.0.0.0||IP address for the HTTP listener.|
+|__HTTPPort__|80||TCP port for the HTTP listener.|
+|__HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing authentication through a popup box with some browsers (Firefox).
+|__HTTPResetDelayTimeout__|30 Seconds|Seconds|HTTPResetDelay timeout in seconds.|
+|__HTTPResponse__|||String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.|
+|__HTTPS__|Disabled|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.|
+|__HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.  
+|__HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.   
+|__HTTPSForceCertDelete__|Disabled|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
+|__HTTPSPort__|443||TCP port for the HTTPS listener.|
+|__Proxy__|Disabled|Y/N|Enable/Disable proxy server authentication captures.|
+|__ProxyAuth__|NTLM|Basic, NTLM, NTLMNoESS|Proxy server authentication type.|
+|__ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
+|__ProxyIP__|0.0.0.0||IP address for the proxy listener.| 
+|__ProxyPort__|8492||TCP port for the proxy listener.|
+|__WPADAuth__|NTLM|Anonymous, Basic, NTLM, NTLMNoESS|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.|
+|__WPADAuthIgnore__|Disabled||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
+|__WPADDirectFile__|Enabled|Y/N|Enable/Disable serving a proxyless, all direct, wpad.dat file for wpad.dat requests. Enabling this setting can reduce the amount of redundant wpad.dat requests. This parameter is ignored when using WPADIP, WPADPort, or WPADResponse.|
+|__WPADDirectHosts__|||Comma separated list of hosts to list as direct in the wpad.dat file. Listed hosts will not be routed through the defined proxy.|
+|__WPADIP__|||Proxy server IP to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADPort.|
+|__WPADPort__|||Proxy server port to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADIP.|
+|__WPADResponse__|||wpad.dat file contents to serve as the wpad.dat response. This parameter will not be used if WPADIP and WPADPort are set. Use PowerShell character escapes where necessary.|
 
 ### Output Related
 
