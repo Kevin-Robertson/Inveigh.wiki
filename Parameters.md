@@ -56,7 +56,6 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__ProxyPort__|8492||TCP port for the proxy listener.|
 |__WPADAuth__|NTLM|Anonymous, Basic, NTLM, NTLMNoESS|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.|
 |__WPADAuthIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
-|__WPADDirectFile__|Y|Y/N|Enable/Disable serving a proxyless, all direct, wpad.dat file for wpad.dat requests. Enabling this setting can reduce the amount of redundant wpad.dat requests. This parameter is ignored when using WPADIP, WPADPort, or WPADResponse.|
 |__WPADDirectHosts__|||Comma separated list of hosts to list as direct in the wpad.dat file. Listed hosts will not be routed through the defined proxy.|
 |__WPADIP__|||Proxy server IP to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADPort.|
 |__WPADPort__|||Proxy server port to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADIP.|
@@ -98,11 +97,27 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
+|Attack|Enumerate, Session|Enumerate, Execute, Session| Comma seperated list of attacks to perform with relay. Enumerate leverages relay to perform enumeration on target systems. The collected data is used for target selection. Execute performs PSExec style command execution. Session creates and maintains authenticated SMB sessions that can be interacted with through Invoke-TheHash's Invoke-SMBClient, Invoke-SMBEnum, and Invoke-SMBExec.|
 |__Command__|||Command to execute on SMB relay target. Use PowerShell character escapes where necessary.|
+|__DomainMapping__|||Array to map one netBIOS domain to one DNS domain. Needed when attacking a domain from a non-domain attached system with data imported from BloodHound.|
+|__Enumerate__|All|All, Group, NetSession, Share, User|The action that will be used for the 'Enumerate' attack.|
+|__EnumerateGroup__|Administrators||The group that will be enumerated with the 'Enumerate' attack. Note that only the 'Administrators' group will be used for targeting decisions.|
+|__FailedLoginStrict__|N|Y/N|If disabled, login attempts against non-domain attached will not count as failed logins. If enabled, all failed logins will count.|
+|__FailedLoginThreshold__|2||The threshold for failed logins. Once failed logins for a user exceed the threshold, further relay attempts for that user will be stopped.|
 |__RelayAutoDisable__|Y|Y/N|Automatically disable SMB relay after a successful command execution on target.|
 |__RelayAutoExit__|Y|Y/N|Enable/Disable automatically exiting after a relay is disabled due to success or error.|
+|__RepeatEnumerate__|30||The minimum number of minutes to wait between enumeration attempts for a target.|
+|__RepeatExecute__|30||The minimum number of minutes to wait between command execution attempts for a target. |
 |__Service__|||Name of the service to create and delete on the target.|
-|__Target__|||IP address of system to target for SMB relay.|
+|__SessionLimitPriv__|2||Limit of privileged sessions on a target.|
+|__SessionLimitShare__|2||Limit of sessions per user for targets hosting custom shares.|
+|__SessionLimitUnpriv__|0||Limit of unprivileged sessions on a target.|
+|__SessionRefresh__|10||The number of minutes between refreshes to keep sessions from timing out.|
+|__Target__|||Comma separated list of IP addresses to target for relay. This parameter will accept single addresses, CIDR, or ranges on the format of 192.168.0.1-192.168.0.10 or 192.168.0.1-10. Avoid using large ranges with lots of unused IP addresses or systems not running SMB. Inveigh-Relay will do quick port checks as part of target selection and filter out invalid targets. Something like a /16 with only a few hosts isn't really practical though.|
+|__TargetExclude__|||Comma separated list of IP addresses to exlude from the target list. This parameter will accept the same formats as the 'Target' parameter.|
+|__TargetMode__|Random|Random, Strict|'Random' target mode will fall back to selecting a random target is a match isn't found through enumerated data. 'Strict' will only select targets through enumerated data. Note that 'Strict' requires either previously collected data from the 'Enumerate' attack or data imported from BloodHound.|
+|__TargetRandom__|Y|Y/N|Enable/Disable selecting a random target if a target is not found through logic.|
+|__TargetRefresh__|60||Number of minutes to wait before rechecking a target for eligibility.|
 |__Usernames__|||Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.|
 
 ### HTTP/HTTPS/Proxy Related
