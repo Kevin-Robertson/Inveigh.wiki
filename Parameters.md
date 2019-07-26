@@ -6,26 +6,26 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
-|__LLMNR__|Enabled|Y/N|Enable/Disable LLMNR spoofer.|
+|__LLMNR__|Y|Y/N|Enable/Disable LLMNR spoofer.|
 |__LLMNRTTL__|30 Seconds|Seconds|LLMNR TTL in seconds for the response packet.| 
-|__mDNS__|Disabled|Y/N|Enable/Disable mDNS spoofing.|
+|__mDNS__|N|Y/N|Enable/Disable mDNS spoofing.|
 |__mDNSTTL__|120 Seconds|Seconds|mDNS TTL in seconds for the response packet.|
 |__mDNSTypes__|QU|QU,QM|Comma separated list of mDNS types to spoof. Note that QM will send the response to 224.0.0.251.|
-|__NBNS__|Disabled|Y/N|Enable/Disable NBNS spoofer.|
+|__NBNS__|N|Y/N|Enable/Disable NBNS spoofer.|
 |__NBNSTTL__|165 Seconds|Seconds|NBNS TTL in seconds for the response packet.|
 |__NBNSTypes__|00,20|00,03,20,1B|Comma separated list of NBNS types to spoof. Types include 00 = Workstation Service, 03 = Messenger Service, 20 = Server Service, 1B = Domain Name|
-|__NBNSBruteForce__|Disabled|Y/N|Enable/Disable NBNS brute force spoofer.|
+|__NBNSBruteForce__|N|Y/N|Enable/Disable NBNS brute force spoofer.|
 |__NBNSBruteForceHost__|WPAD||Hostname for NBNS brute force spoofer.|
-|__NBNSBruteForcePause__|Disabled|Seconds|Time in seconds the NBNS brute force spoofer will stop spoofing after an incoming HTTP request is received.|
+|__NBNSBruteForcePause__|N|Seconds|Time in seconds the NBNS brute force spoofer will stop spoofing after an incoming HTTP request is received.|
 |__SpooferHostsIgnore__||Hostnames|Comma separated list of requested hostnames to ignore when spoofing.|
 |__SpooferHostsReply__||Hostnames|Comma separated list of requested hostnames to respond to when spoofing with LLMNR and NBNS. Listed hostnames will override the whitelist created through SpooferLearning.|
 |__SpooferIP__|Local IP||Response IP address for spoofing. This parameter is only necessary when redirecting victims to a system other than the Inveigh host.|
 |__SpooferIPsIgnore__||IPs|Comma separated list of source IP addresses to ignore when spoofing.|
 |__SpooferIPsReply__||IPs|Comma separated list of source IP addresses to respond to when spoofing.|
-|__SpooferLearning__|Disabled|Y/N|Enable/Disable LLMNR/NBNS valid host learning. If enabled, Inveigh will send out LLMNR/NBNS requests for any received LLMNR/NBNS requests. If a response is received, Inveigh will add the hostname to a spoofing blacklist. The valid system must respond to the protocol type that matches the protocol of the original request in order to be blacklisted.|
+|__SpooferLearning__|N|Y/N|Enable/Disable LLMNR/NBNS valid host learning. If enabled, Inveigh will send out LLMNR/NBNS requests for any received LLMNR/NBNS requests. If a response is received, Inveigh will add the hostname to a spoofing blacklist. The valid system must respond to the protocol type that matches the protocol of the original request in order to be blacklisted.|
 |__SpooferLearningDelay__||Minutes|Time in minutes that Inveigh will delay spoofing while valid hosts are being blacklisted through SpooferLearning.|
 |__SpooferLearningInterval__|30 Minutes|Minutes|Time in minutes that Inveigh will wait before sending out an LLMNR/NBNS request for a hostname that has already been checked through SpooferLearning.|
-|__SpooferRepeat__|Enabled|Y/N|Enable/Disable repeated LLMNR/NBNS spoofs to a victim system after one user challenge/response has been captured.|
+|__SpooferRepeat__|Y|Y/N|Enable/Disable repeated LLMNR/NBNS spoofs to a victim system after one user challenge/response has been captured.|
 
 ### HTTP/HTTPS/Proxy Related
 
@@ -44,19 +44,19 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing authentication through a popup box with some browsers (Firefox).
 |__HTTPResetDelayTimeout__|30 Seconds|Seconds|HTTPResetDelay timeout in seconds.|
 |__HTTPResponse__|||String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.|
-|__HTTPS__|Disabled|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.|
+|__HTTPS__|N|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.|
 |__HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.  
 |__HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.   
-|__HTTPSForceCertDelete__|Disabled|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
+|__HTTPSForceCertDelete__|N|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
 |__HTTPSPort__|443||TCP port for the HTTPS listener.|
-|__Proxy__|Disabled|Y/N|Enable/Disable proxy server authentication captures.|
+|__Proxy__|N|Y/N|Enable/Disable proxy server authentication captures.|
 |__ProxyAuth__|NTLM|Basic, NTLM, NTLMNoESS|Proxy server authentication type.|
 |__ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
 |__ProxyIP__|0.0.0.0||IP address for the proxy listener.| 
 |__ProxyPort__|8492||TCP port for the proxy listener.|
 |__WPADAuth__|NTLM|Anonymous, Basic, NTLM, NTLMNoESS|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.|
-|__WPADAuthIgnore__|Disabled||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
-|__WPADDirectFile__|Enabled|Y/N|Enable/Disable serving a proxyless, all direct, wpad.dat file for wpad.dat requests. Enabling this setting can reduce the amount of redundant wpad.dat requests. This parameter is ignored when using WPADIP, WPADPort, or WPADResponse.|
+|__WPADAuthIgnore__|N||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
+|__WPADDirectFile__|Y|Y/N|Enable/Disable serving a proxyless, all direct, wpad.dat file for wpad.dat requests. Enabling this setting can reduce the amount of redundant wpad.dat requests. This parameter is ignored when using WPADIP, WPADPort, or WPADResponse.|
 |__WPADDirectHosts__|||Comma separated list of hosts to list as direct in the wpad.dat file. Listed hosts will not be routed through the defined proxy.|
 |__WPADIP__|||Proxy server IP to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADPort.|
 |__WPADPort__|||Proxy server port to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADIP.|
@@ -66,17 +66,17 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
-|__ConsoleOutput__|Disabled|Low, Medium, Y, N|Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.|
-|__ConsoleQueueLimit__|Unlimited||Maximum number of queued up console log entries when not using the real time console.|
-|__ConsoleStatus__|Disabled|Minutes|Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
-|__ConsoleUnique__|Enabled|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
-|__FileOutput__|Disabled|Y/N|Enable/Disable real time file output.|
+|__ConsoleOutput__|N|Low, Medium, Y, N|Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.|
+|__ConsoleQueueLimit__|||Maximum number of queued up console log entries when not using the real time console.|
+|__ConsoleStatus__|N|Minutes|Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
+|__ConsoleUnique__|Y|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
+|__FileOutput__|N|Y/N|Enable/Disable real time file output.|
 |__FileOutputDirectory__|Working Directory||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
-|__FileUnique__|Enabled|Y/N|Enable/Disable outputting challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time file output is enabled.|
-|__LogOutput__|Enabled|Y/N|Enable/Disable storing log messages in memory.|
-|__OutputStreamOnly__|Disabled|Y/N|Enable/Disable forcing all output to the standard output stream. This can be helpful if running Inveigh through a shell that does not return other output streams. Note that you will not see the various yellow warning messages if enabled.|
-|__ShowHelp__|Enabled|Y/N|Enable/Disable the help messages at startup.|
-|__StatusOutput__|Enabled|Y/N|Enable/Disable startup and shutdown messages.|
+|__FileUnique__|Y|Y/N|Enable/Disable outputting challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time file output is enabled.|
+|__LogOutput__|Y|Y/N|Enable/Disable storing log messages in memory.|
+|__OutputStreamOnly__|N|Y/N|Enable/Disable forcing all output to the standard output stream. This can be helpful if running Inveigh through a shell that does not return other output streams. Note that you will not see the various yellow warning messages if enabled.|
+|__ShowHelp__|Y|Y/N|Enable/Disable the help messages at startup.|
+|__StatusOutput__|Y|Y/N|Enable/Disable startup and shutdown messages.|
 
 ## Miscellaneous  
 
@@ -85,9 +85,9 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__ElevatedPrivilege__|Auto|Auto/Y/N|Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.|
 |__Inspect__||Switch|Disable LLMNR, NBNS, HTTP, HTTPS, and SMB in order to only inspect LLMNR/NBNS traffic. 
 |__IP__|||Local IP address for listening and packet sniffing. This IP address will also be used for LLMNR/mDNS/NBNS spoofing if the SpooferIP parameter is not set.|
-|__MachineAccounts__|Disabled|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.   
+|__MachineAccounts__|N|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.   
 |__SMB__|Enabled|Y/N|Enable/Disable SMB challenge/response capture. Warning, LLMNR/NBNS spoofing can still direct targets to the host system's SMB server. Block TCP ports 445/139 or kill the SMB services if you need to prevent login requests from being processed by the Inveigh host.|
-|__StartupChecks__|Enabled|Y/N|Enable/Disable checks for in use ports and running services on startup.  
+|__StartupChecks__|Y|Y/N|Enable/Disable checks for in use ports and running services on startup.  
 |__RunCount__|||Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.|
 |__RunTime__|||Run time duration in minutes.|
 |__Tool__|0|0/1/2|Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire|
@@ -99,8 +99,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
 |__Command__|||Command to execute on SMB relay target. Use PowerShell character escapes where necessary.|
-|__RelayAutoDisable__|Enable|Y/N|Automatically disable SMB relay after a successful command execution on target.|
-|__RelayAutoExit__|Enable|Y/N|Enable/Disable automatically exiting after a relay is disabled due to success or error.|
+|__RelayAutoDisable__|Y|Y/N|Automatically disable SMB relay after a successful command execution on target.|
+|__RelayAutoExit__|Y|Y/N|Enable/Disable automatically exiting after a relay is disabled due to success or error.|
 |__Service__|||Name of the service to create and delete on the target.|
 |__Target__|||IP address of system to target for SMB relay.|
 |__Usernames__|||Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.|
@@ -115,36 +115,36 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__HTTPPort__|80||TCP port for the HTTP listener.|
 |__HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing/relaying authentication through a popup box with some browsers (Firefox).
 |__HTTPResetDelayTimeout__|30 Seconds|Seconds|HTTPResetDelay timeout in seconds.|
-|__HTTPS__|Disabled|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.|
+|__HTTPS__|N|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.|
 |__HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.|
 |__HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.|
 |__HTTPSForceCertDelete__|Disabled|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
-|__Proxy__|Disabled|Y/N|Enable/Disable proxy server authentication captures.|
+|__Proxy__|N|Y/N|Enable/Disable proxy server authentication captures.|
 |__ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
 |__ProxyIP__|0.0.0.0||IP address for the proxy listener.|
 |__ProxyPort__|8492||TCP port for the proxy listener.|
 |__WPADAuth__|NTLM|Anonymous, NTLM|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts.|
-|__WPADAuthIgnore__|Disabled||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
+|__WPADAuthIgnore__|N||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
 
 ### Output Related
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
-|__ConsoleOutput__|Disabled|Low, Medium, Y, N|Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.| 
+|__ConsoleOutput__|N|Low, Medium, Y, N|Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.| 
 |__ConsoleQueueLimit__|Unlimited||Maximum number of queued up console log entries when not using the real time console.|
-|__ConsoleStatus__|Disabled||Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
-|__ConsoleUnique__|Enabled|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
-|__FileOutput__|Disabled|Y/N|Enable/Disable real time file output.|
+|__ConsoleStatus__|N||Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
+|__ConsoleUnique__|Y|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
+|__FileOutput__|N|Y/N|Enable/Disable real time file output.|
 |__FileOutputDirectory__|Working Directory||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
-|__LogOutput__|Enabled|Y/N|Enable/Disable storing log messages in memory.|
+|__LogOutput__|Y|Y/N|Enable/Disable storing log messages in memory.|
 |__OutputStreamOnly__|Disabled||Enable/Disable forcing all output to the standard output stream. This can be helpful if running Inveigh Relay through a shell that does not return other output streams. Note that you will not see the various yellow warning messages if enabled.|
-|__ShowHelp__|Enabled|Y/N|Enable/Disable the help messages at startup.|
-|__StatusOutput__|Enabled|Y/N|Enable/Disable startup and shutdown messages.|
+|__ShowHelp__|Y|Y/N|Enable/Disable the help messages at startup.|
+|__StatusOutput__|Y|Y/N|Enable/Disable startup and shutdown messages.|
 
 ## Miscellaneous  
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
-|__MachineAccounts__|Disabled|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.|
+|__MachineAccounts__|N|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.|
 |__RunTime__|||Run time duration in minutes.|
-|__Tool__|0|0,1,2|Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire|
+|__Tool__|0|0,1,2|Set features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire|
