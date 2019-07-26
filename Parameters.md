@@ -80,27 +80,30 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 ## Miscellaneous  
 
-* __ElevatedPrivilege__ - Default = Auto: (Auto/Y/N) Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.
-* __Inspect__ - (Switch) Disable LLMNR, NBNS, HTTP, HTTPS, and SMB in order to only inspect LLMNR/NBNS traffic. 
-* __IP__ - Local IP address for listening and packet sniffing. This IP address will also be used for LLMNR/mDNS/NBNS spoofing if the SpooferIP parameter is not set.  
-* __MachineAccounts__ - Default = Disabled: (Y/N) Enable/Disable showing NTLM challenge/response captures from machine accounts.   
-* __SMB__ - Default = Enabled: (Y/N) Enable/Disable SMB challenge/response capture. Warning, LLMNR/NBNS spoofing can still direct targets to the host system's SMB server. Block TCP ports 445/139 or kill the SMB services if you need to prevent login requests from being processed by the Inveigh host.  
-* __StartupChecks__ - Default = Enabled: (Y/N) Enable/Disable checks for in use ports and running services on startup.  
-* __RunCount__ - Default = Unlimited: (Integer) Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.  
-* __RunTime__ - Default = Unlimited: (Integer) Run time duration in minutes.   
-* __Tool__ - Default = 0: (0/1/2) Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__ElevatedPrivilege__|Auto|Auto/Y/N|Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.|
+|__Inspect__||Switch|Disable LLMNR, NBNS, HTTP, HTTPS, and SMB in order to only inspect LLMNR/NBNS traffic. 
+|__IP__|||Local IP address for listening and packet sniffing. This IP address will also be used for LLMNR/mDNS/NBNS spoofing if the SpooferIP parameter is not set.|
+|__MachineAccounts__|Disabled|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.   
+|__SMB__|Enabled|Y/N|Enable/Disable SMB challenge/response capture. Warning, LLMNR/NBNS spoofing can still direct targets to the host system's SMB server. Block TCP ports 445/139 or kill the SMB services if you need to prevent login requests from being processed by the Inveigh host.|
+|__StartupChecks__|Enabled|Y/N|Enable/Disable checks for in use ports and running services on startup.  
+|__RunCount__|||Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.|
+|__RunTime__|||Run time duration in minutes.|
+|__Tool__|0|0/1/2|Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire|
 
 # **Inveigh-Relay Parameters**
 
 ### Relay Related
 
-* __Command__ - Command to execute on SMB relay target. Use PowerShell character escapes where necessary. 
-* __RelayAutoDisable__ - Default = Enable: (Y/N) Automaticaly disable SMB relay after a successful command execution on target.  
-* __RelayAutoExit__ - Default = Default = Enable: (Y/N) Enable/Disable automaticaly exiting after a relay is disabled due to success or error.  
-* __SMB1__ - (Switch) Force SMB1. The default behavior is to perform SMB version negotiation and use SMB2 if supported by the target.   
-* __Service__ - Default = 20 Character Random: Name of the service to create and delete on the target.   
-* __Target__ - IP address of system to target for SMB relay.  
-* __Usernames__ - Default = All Usernames: Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.  
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__Command__|||Command to execute on SMB relay target. Use PowerShell character escapes where necessary.|
+|__RelayAutoDisable__|Enable|Y/N|Automatically disable SMB relay after a successful command execution on target.|
+|__RelayAutoExit__|Enable|Y/N|Enable/Disable automatically exiting after a relay is disabled due to success or error.|
+|__Service__|||Name of the service to create and delete on the target.|
+|__Target__|||IP address of system to target for SMB relay.|
+|__Usernames__|||Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.|
 
 ### HTTP/HTTPS/Proxy Related
  
@@ -140,6 +143,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 ## Miscellaneous  
 
-* __MachineAccounts__ - Default = Disabled: (Y/N) Enable/Disable showing NTLM challenge/response captures from machine accounts. 
-* __RunTime__ - Default = Unlimited: (Integer) Run time duration in minutes.  
-* __Tool__ - Default = 0: (0,1,2) Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__MachineAccounts__|Disabled|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.|
+|__RunTime__|||Run time duration in minutes.|
+|__Tool__|0|0,1,2|Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire|
