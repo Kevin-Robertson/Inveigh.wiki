@@ -104,22 +104,24 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 ### HTTP/HTTPS/Proxy Related
  
-* __Challenge__ - Default = Random: 16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. Note that during SMB relay attempts, the challenge will be pulled from the SMB relay target. 
-* __HTTP__ - Default = Enabled: (Y/N) Enable/Disable HTTP challenge/response capture.  
-* __HTTPIP__ - Default = Any: IP address for the HTTP/HTTPS listener.  
-* __HTTPPort__ - Default = 80: TCP port for the HTTP listener.  
-* __HTTPResetDelay__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing/relaying authentication through a popup box with some browsers (Firefox).
-* __HTTPResetDelayTimeout__ - Default = 30 Seconds: HTTPResetDelay timeout in seconds.
-* __HTTPS__ - Default = Disabled: (Y/N) Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.  
-* __HTTPSCertIssuer__ - Default = Inveigh: The issuer field for the cert that will be installed for HTTPS.  
-* __HTTPSCertSubject__ - Default = localhost: The subject field for the cert that will be installed for HTTPS.   
-* __HTTPSForceCertDelete__ - Default = Disabled: (Y/N) Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.      
-* __Proxy__ - Default = Disabled: (Y/N) Default = Disabled: (Y/N) Enable/Disable proxy server authentication captures.  
-* __ProxyIgnore__ - Default = Firefox: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.  
-* __ProxyIP__ - Default = Any: IP address for the proxy listener.   
-* __ProxyPort__ - Default = 8492: TCP port for the proxy listener.  
-* __WPADAuth__ - Default = NTLM: (Anonymous/NTLM) HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts.
-* __WPADAuthIgnore__ - Default = Disabled: Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+* __Challenge__|||16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. Note that during SMB relay attempts, the challenge will be pulled from the SMB relay target.|
+* __HTTP__|Enabled|Y/N|Enable/Disable HTTP challenge/response capture.|
+* __HTTPIP__|0.0.0.0||IP address for the HTTP/HTTPS listener.|
+* __HTTPPort__|80||TCP port for the HTTP listener.|
+* __HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing/relaying authentication through a popup box with some browsers (Firefox).
+* __HTTPResetDelayTimeout__|30 Seconds|Seconds|HTTPResetDelay timeout in seconds.|
+* __HTTPS__|Disabled|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.|
+* __HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.|
+* __HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.|
+* __HTTPSForceCertDelete__|Disabled|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
+* __Proxy__|Disabled|Y/N|Enable/Disable proxy server authentication captures.|
+* __ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
+* __ProxyIP__|0.0.0.0||IP address for the proxy listener.|
+* __ProxyPort__|8492||TCP port for the proxy listener.|
+* __WPADAuth__|NTLM|Anonymous, NTLM|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts.|
+* __WPADAuthIgnore__|Disabled||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
 
 ### Output Related
 
