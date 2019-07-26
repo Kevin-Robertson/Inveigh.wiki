@@ -109,22 +109,22 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
  
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
-* __Challenge__|||16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. Note that during SMB relay attempts, the challenge will be pulled from the SMB relay target.|
-* __HTTP__|Enabled|Y/N|Enable/Disable HTTP challenge/response capture.|
-* __HTTPIP__|0.0.0.0||IP address for the HTTP/HTTPS listener.|
-* __HTTPPort__|80||TCP port for the HTTP listener.|
-* __HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing/relaying authentication through a popup box with some browsers (Firefox).
-* __HTTPResetDelayTimeout__|30 Seconds|Seconds|HTTPResetDelay timeout in seconds.|
-* __HTTPS__|Disabled|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.|
-* __HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.|
-* __HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.|
-* __HTTPSForceCertDelete__|Disabled|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
-* __Proxy__|Disabled|Y/N|Enable/Disable proxy server authentication captures.|
-* __ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
-* __ProxyIP__|0.0.0.0||IP address for the proxy listener.|
-* __ProxyPort__|8492||TCP port for the proxy listener.|
-* __WPADAuth__|NTLM|Anonymous, NTLM|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts.|
-* __WPADAuthIgnore__|Disabled||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
+|__Challenge__|||16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. Note that during SMB relay attempts, the challenge will be pulled from the SMB relay target.|
+|__HTTP__|Enabled|Y/N|Enable/Disable HTTP challenge/response capture.|
+|__HTTPIP__|0.0.0.0||IP address for the HTTP/HTTPS listener.|
+|__HTTPPort__|80||TCP port for the HTTP listener.|
+|__HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing/relaying authentication through a popup box with some browsers (Firefox).
+|__HTTPResetDelayTimeout__|30 Seconds|Seconds|HTTPResetDelay timeout in seconds.|
+|__HTTPS__|Disabled|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store and attached to port 443. If the script does not exit gracefully, execute "netsh http delete sslcert ipport=0.0.0.0:443" and manually remove the certificate from "Local Computer\Personal" in the cert store.|
+|__HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.|
+|__HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.|
+|__HTTPSForceCertDelete__|Disabled|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
+|__Proxy__|Disabled|Y/N|Enable/Disable proxy server authentication captures.|
+|__ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
+|__ProxyIP__|0.0.0.0||IP address for the proxy listener.|
+|__ProxyPort__|8492||TCP port for the proxy listener.|
+|__WPADAuth__|NTLM|Anonymous, NTLM|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts.|
+|__WPADAuthIgnore__|Disabled||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
 
 ### Output Related
 
@@ -135,7 +135,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__ConsoleStatus__|Disabled||Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
 |__ConsoleUnique__|Enabled|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
 |__FileOutput__|Disabled|Y/N|Enable/Disable real time file output.|
-|__FileOutputDirectory__|Default|Working Directory: Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
+|__FileOutputDirectory__|Working Directory||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
 |__LogOutput__|Enabled|Y/N|Enable/Disable storing log messages in memory.|
 |__OutputStreamOnly__|Disabled||Enable/Disable forcing all output to the standard output stream. This can be helpful if running Inveigh Relay through a shell that does not return other output streams. Note that you will not see the various yellow warning messages if enabled.|
 |__ShowHelp__|Enabled|Y/N|Enable/Disable the help messages at startup.|
