@@ -118,7 +118,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__TargetMode__|Random|Random, Strict|'Random' target mode will fall back to selecting a random target is a match isn't found through enumerated data. 'Strict' will only select targets through enumerated data. Note that 'Strict' requires either previously collected data from the 'Enumerate' attack or data imported from BloodHound.|
 |__TargetRandom__|Y|Y/N|Enable/Disable selecting a random target if a target is not found through logic.|
 |__TargetRefresh__|60||Number of minutes to wait before rechecking a target for eligibility.|
-|__Usernames__|||Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.|
+|__Username__|||Comma separated list of usernames to use for relay attacks. Accepts both username and domain\username format.|
 
 ### HTTP/HTTPS/Proxy Related
  
