@@ -44,8 +44,8 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__HTTPResetDelayTimeout__|30 Seconds||HTTPResetDelay timeout in seconds.|
 |__HTTPResponse__|||String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.|
 |__HTTPS__|N|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.|
-|__HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.  
-|__HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.   
+|__HTTPSCertIssuer__|Inveigh||The issuer field for the cert that will be installed for HTTPS.|
+|__HTTPSCertSubject__|localhost||The subject field for the cert that will be installed for HTTPS.|
 |__HTTPSForceCertDelete__|N|Y/N|Force deletion of an existing certificate that matches HTTPSCertIssuer and HTTPSCertSubject.|
 |__HTTPSPort__|443||TCP port for the HTTPS listener.|
 |__Proxy__|N|Y/N|Enable/Disable proxy server authentication captures.|
@@ -80,12 +80,12 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
-|__ElevatedPrivilege__|Auto|Auto/Y/N|Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.|
+|__Elevated__|Auto|Auto/Y/N|Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.|
 |__Inspect__|||Switch to disable LLMNR, NBNS, HTTP, HTTPS, and SMB in order to only inspect LLMNR/NBNS traffic. 
 |__IP__|||Local IP address for listening and packet sniffing. This IP address will also be used for LLMNR/mDNS/NBNS spoofing if the SpooferIP parameter is not set.|
 |__MachineAccounts__|N|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.   
 |__SMB__|Y|Y/N|Enable/Disable SMB challenge/response capture. Warning, LLMNR/NBNS spoofing can still direct targets to the host system's SMB server. Block TCP ports 445/139 or kill the SMB services if you need to prevent login requests from being processed by the Inveigh host.|
-|__StartupChecks__|Y|Y/N|Enable/Disable checks for in use ports and running services on startup.  
+|__StartupChecks__|Y|Y/N|Enable/Disable checks for in use ports and running services on startup.|
 |__RunCount__|||Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.|
 |__RunTime__|||Run time duration in minutes.|
 |__Tool__|0|0/1/2|Enable/Disable features for better operation through external tools such as Metasploit's Interactive Powershell Sessions and Empire. 0 = None, 1 = Metasploit, 2 = Empire|
