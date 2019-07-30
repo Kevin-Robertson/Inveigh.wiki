@@ -41,7 +41,6 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__HTTPDir__|||Full directory path to enable hosting of basic content through the HTTP/HTTPS listener.|
 |__HTTPIP__|0.0.0.0||IP address for the HTTP listener.|
 |__HTTPPort__|80||TCP port for the HTTP listener.|
-|__HTTPResetDelay__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will have a delay before their connections are reset when Inveigh doesn't receive data. This can increase the chance of capturing authentication through a popup box with some browsers (Firefox).
 |__HTTPResetDelayTimeout__|30 Seconds||HTTPResetDelay timeout in seconds.|
 |__HTTPResponse__|||String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.|
 |__HTTPS__|N|Y/N|Enable/Disable HTTPS challenge/response capture. Warning, a cert will be installed in the local store. If the script does not exit gracefully, manually remove the certificate. This feature requires local administrator access.|
