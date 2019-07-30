@@ -75,8 +75,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__OutputStreamOnly__|N|Y/N|Enable/Disable forcing all output to the standard output stream. This can be helpful if running Inveigh through a shell that does not return other output streams. Note that you will not see the various yellow warning messages if enabled.|
 |__Pcap__||File, Memory|Enable/Disable dumping packets to a pcap file or memory. This option requires elevated privilege. If using 'Memory', the packets will be written to the $inveigh.pcap ArrayList.|
 |__PcapPortsTCP__|139, 445||Comma separated list of TCP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
-|__PcapPortsUDP__|||Comma separated list of UDP ports to filter which packets will be written to the pcap file.
-Use 'All' to capture on all ports.|
+|__PcapPortsUDP__|||Comma separated list of UDP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
 |__ShowHelp__|Y|Y/N|Enable/Disable the help messages at startup.|
 |__StatusOutput__|Y|Y/N|Enable/Disable startup and shutdown messages.|
 
