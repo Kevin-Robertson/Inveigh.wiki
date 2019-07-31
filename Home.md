@@ -16,7 +16,7 @@ By default, Inveigh will attempt to detect the privilege level and load the corr
 <img src="https://github.com/Kevin-Robertson/Inveigh/wiki/images/Unpriv.PNG">
 </p>
 
-Inveigh provides NTLMv1/NTLMv2 HTTP/HTTPS/Proxy to SMB1/SMB2 relay through the Inveigh-Relay module. This module does not require elevated privilege, again with the exception of HTTPS, on the Inveigh host. However, since the module currently only has a PSExec type command execution attack, the relayed challenge/response will need to be from an account that has remote command execution privilege on the target. The Inveigh host itself can be targeted for relay if the goal is local privilege escalation.
+Inveigh provides NTLMv1/NTLMv2 HTTP/HTTPS/Proxy to SMB1/SMB2 relay through the Inveigh-Relay module. This module does not require elevated privilege, again with the exception of HTTPS, on the Inveigh host. However, for the PSExec style command execution attack, and some portions of the enumeration attack, the relayed challenge/response will need to be from an account that has privilege on the target. The Inveigh host itself can be targeted for relay if the goal is local privilege escalation.
 
 <h4 align ="center">Inveigh and Inveigh-Relay running together to execute an Empire 2.0 launcher</h4>
 <p align="center">
