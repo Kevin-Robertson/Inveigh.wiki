@@ -51,7 +51,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |__HTTPContentType__|text/html||Content type for HTTP/HTTPS responses. Does not apply to EXEs and wpad.dat. Set to "application/hta" for HTA files or when using HTA code with HTTPResponse.|
 |__HTTPDefaultEXE__|||EXE filename within the HTTPDir to serve as the default HTTP/HTTPS response for EXE requests.|
 |__HTTPDefaultFile__|||Filename within the HTTPDir to serve as the default HTTP/HTTPS response file. This file will not be used for wpad.dat requests.|
-|__HTTPDir__|||Full directory path to enable hosting of basic content through the HTTP/HTTPS listener.|
+|__HTTPDirectory__|||Full directory path to enable hosting of basic content through the HTTP/HTTPS listener.|
 |__HTTPIP__|0.0.0.0||IP address for the HTTP listener.|
 |__HTTPPort__|80||TCP port for the HTTP listener.|
 |__HTTPResetDelayTimeout__|30 Seconds||HTTPResetDelay timeout in seconds.|
