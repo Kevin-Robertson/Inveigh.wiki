@@ -6,6 +6,19 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
+|__ADIDNS__||Combo, NS, Wildcard|List of ADIDNS spoofing attacks. Combo looks at LLMNR/NBNS requests and adds a record to DNS if the same request is received from multiple systems. NS injects an NS record and if needed, a target record. This is primarily for the GQBL bypass for wpad. This attack can be used with Inveigh's DNS spoofer. Wildcard injects a wildcard record.|
+|__ADIDNSACE__|Y|Y/N|Enable/Disable adding an 'Authenticated Users' full control ACE to any added records.|
+|__ADIDNSCleanup__|Y|Y/N|Enable/Disable removing added ADIDNS records upon shutdown.|
+|__ADIDNSCredential__|||PSCredential object that will be used with ADIDNS spoofing.|
+|__ADIDNSDomain__|||The targeted domain in DNS format.|
+|__ADIDNSDomainController__|||Domain controller to target. This parameter is mandatory on a non-domain attached system.|
+|__ADIDNSForest__|||The targeted forest in DNS format.|
+|__ADIDNSHostsIgnore__|||Comma separated list of hosts that will be ignored with ADIDNS spoofing.|
+|__ADIDNSNSTarget__|wpad2||Target for the NS attacks NS record. An existing record can be used.|
+|__ADIDNSPartition__|DomainDNSZones|DomainDNSZones, ForestDNSZones, System|The AD partition name where the zone is stored.|
+|__ADIDNSThreshold__|4||The threshold used to determine when ADIDNS records are injected for the combo attack. Inveigh will track identical LLMNR and NBNS requests received from multiple systems. DNS records will be injected once the system count for identical LLMNR and NBNS requests exceeds the threshold.|
+|__ADIDNSTTL__|600||DNS TTL in seconds for added A records.|
+|__ADIDNSZone__|||The ADIDNS zone.|
 |__LLMNR__|Y|Y/N|Enable/Disable LLMNR spoofer.|
 |__LLMNRTTL__|30 Seconds||LLMNR TTL in seconds for the response packet.| 
 |__mDNS__|N|Y/N|Enable/Disable mDNS spoofing.|
