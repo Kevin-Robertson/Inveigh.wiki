@@ -162,7 +162,7 @@ To cover as many use cases as possible, Inveigh has a lot of parameters (I’ll 
 |:-----------|:-----------|:-----------|:--------------------------------|
 |__ConsoleOutput__|N|Low, Medium, Y, N|Enable/Disable real time console output. If using this option through a shell, test to ensure that it doesn't hang the shell. Medium and Low can be used to reduce output.| 
 |__ConsoleQueueLimit__|||Maximum number of queued up console log entries when not using the real time console.|
-|__ConsoleStatus__|N||Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
+|__ConsoleStatus__|||Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
 |__ConsoleUnique__|Y|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
 |__FileOutput__|N|Y/N|Enable/Disable real time file output.|
 |__FileOutputDirectory__|Working Directory||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
