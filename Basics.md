@@ -1,7 +1,7 @@
 # **Import**
 
 * Import with Import-Module  
-`Import-Module ./Inveigh.psd1`  
+`Import-Module ./Inveigh.ps1`  
 
 * Import using the dot source method  
 `. ./Inveigh.ps1`  
